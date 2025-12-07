@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI LEGO Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="lego-header">
+    <div class="lego-header-inner">
+      <div class="lego-left">
+        <a href="#builder" class="logo-link">
+          <img src="assets/LOGO.png" alt="LEGO Logo" class="logo-img" />
+        </a>
+        <nav class="lego-nav">
+          <a href="#builder" class="nav-link">Shop</a>
+          <a href="#digital-world" class="nav-link">Discover</a>
+          <a href="#footer" class="nav-link">Help</a>
+          <a href="#builder" class="nav-link nav-pill">Christmas</a>
+        </nav>
+      </div>
+      <div class="lego-right">
+        <form class="nav-search" onsubmit="return false;">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="To research..." />
+        </form>
+        <button class="icon-btn" type="button" aria-label="Wishlist">
+          <span class="icon-heart">♡</span>
+        </button>
+        <a href="shopping.html" id="cartLink" class="icon-btn cart-link" aria-label="Cart">
+          <span class="cart-icon">🛒</span>
+          <span id="cart-count" class="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="builder" class="hero-section">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>You Imagine. AI Designs. We Deliver.</h1>
+          <p>Describe your dream. We build the real set for your hands and the avatar for your game.</p>
+           </p>
+        </div>
+        <button class="build-now-hero-btn" onclick="window.location.href='builder.html'">BUILD IT NOW</button>
+
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+<section id="how-it-works" class="how-section">
+  <div class="section-inner">
+    <h2 class="how-title">HOW IT WORKS</h2>
+
+    <div class="how-card how-card-1"><img class="side-fig figL1" src="assets/pngwing.com (1).png" /><img class="side-fig figR1" src="assets/pngwing.com (2).png" />
+
+
+      <div class="how-card-text">
+        <div class="how-title-row"><div class="how-step-badge">1</div><h3>Launch the AI Builder</h3></div>
+        <p>Don't just stack bricks—manipulate reality. Our new AI Builder App turns your wildest text prompts into buildable 3D models in seconds. Finalize your vision digitally before it becomes real.</p>
+      </div>
+      <div class="how-card-image">
+        <img src="assets/howitworks-tablet.jpg" />
+      </div>
+    </div>
+
+    <div class="how-card how-card-2 how-card-reverse"><img class="side-fig figL2" src="assets/pngwing.com (3).png" /><img class="side-fig figR2" src="assets/pngwing.com (4).png" />
+
+
+      <div class="how-card-text">
+        <div class="how-title-row"><div class="how-step-badge">2</div><h3>Design Once, Play Everywhere</h3></div>
+        <p>This is where the magic happens. Your creation doesn't just sit on a shelf. Instantly sync your custom design into the LEGO Multiverse. Race your physical car in LEGO 2K Drive or battle your mech in online arenas against friends around the world.</p>
+      </div>
+      <div class="how-card-image">
+        <img src="assets/howitworks-controller.jpg" />
+      </div>
+    </div>
+
+    <div class="how-card how-card-3"><img class="side-fig figL3" src="assets/pngwing.com (5).png" /><img class="side-fig figR3" src="assets/pngwing.com.png" />
+
+
+      <div class="how-card-text">
+        <div class="how-title-row"><div class="how-step-badge">3</div><h3>Physical Production: We Print Your Set</h3></div>
+        <p>We bring the pixels to life. We utilize cutting-edge 3D brick-printing technology and modular on-demand packaging to ship the physical version of your digital avatar straight to your door.</p>
+      </div>
+      <div class="how-card-image">
+        <img src="assets/howitworks-robot.jpg" />
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+    <!-- DIGITAL WORLD -->
+    
+<section id="digital-world" class="digital-section">
+      <div class="digital-bg digital-bg-1 active"></div>
+      <div class="digital-bg digital-bg-2"></div>
+      <div class="digital-bg digital-bg-3"></div>
+
+      <div class="digital-overlay"></div>
+
+      <div class="digital-content">
+        <h2>YOUR BRICKS HAVE NO BOUNDARIES.</h2>
+        <p>Stop just building. Start playing. Jump through the portal into an expanding online multiplayer sandbox where your unique ideas become the main characters.</p>
+        <a class="enter-multiverse-btn" href="multiverse.html">🎮 ENTER THE MULTIVERSE</a>
+        <ul class="digital-list">
+          <li>Unlock missions and levels based on your physical set.</li>
+          <li>Collect digital power-ups and special bricks.</li>
+          <li>Invite friends to play together in your custom world.</li>
+        </ul>
+        <p class="digital-note">
+          Build it, scan it, and watch your creation come alive on screen.
+        </p>
+      </div>
+    </section>
+
+    <!-- TRUST BLOCK -->
+    <section id="trust" class="trust-section">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon blue-icon">🛡️</div>
+          <h3>Safe-by-Design</h3>
+          <p>Our AI architecture is "Safe-by-Design," meaning it actively prevents inappropriate content before it is ever visualized, ensuring a 100% kid-friendly creative environment.</p>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon yellow-icon">🚚</div>
+          <h3>Fast Global Delivery</h3>
+          <p>From our high-tech 3D labs to your doorstep. We utilize regional manufacturing hubs to ship your custom physical sets globally with tracked delivery. You dream it, we ship it — fast.</p>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon red-icon">🔒</div>
+          <h3>Your Creativity Belongs to You</h3>
+          <p>Your unique characters and vehicles are your intellectual property. They are securely stored in your private Digital Locker, safe from being copied or used without your permission.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- NEXT STEP CTA -->
+    
+
+    <!-- REVIEWS -->
+    
+  </main>
+
+  
+    <!-- TRUST BLOCK -->
+
+  <!-- REVIEWS -->
+  
+<section id="reviews" class="reviews-section">
+  <div class="section-inner">
+    <h2>Builders Love It</h2>
+    <div class="reviews-grid">
+
+      <article class="review-card fade-in">
+        <img class="review-avatar" src="assets/avatars/amir-nika.png" alt="Amir & Nika avatar">
+        <p class="stars">★★★★★</p>
+        <h3>Amir &amp; Nika</h3>
+        <p>“Our kids love seeing their characters become real sets.”</p>
+      </article>
+
+      <article class="review-card fade-in">
+        <img class="review-avatar" src="assets/avatars/maya.png" alt="Maya avatar">
+        <p class="stars">★★★★★</p>
+        <h3>Maya</h3>
+        <p>“The AI Builder feels like magic. My hover-bike turned out perfect.”</p>
+      </article>
+
+      <article class="review-card fade-in">
+        <img class="review-avatar" src="assets/avatars/jonas.png" alt="Jonas avatar">
+        <p class="stars">★★★★★</p>
+        <h3>Jonas</h3>
+        <p>“Smart part suggestions saved me hours when planning MOCs.”</p>
+      </article>
+
+      <article class="review-card fade-in">
+        <img class="review-avatar" src="assets/avatars/lila-arman.png" alt="Lila and Arman avatar">
+        <p class="stars">★★★★★</p>
+        <h3>Lila &amp; Arman</h3>
+        <p>“We argued less and built more. The AI helps us collaborate.”</p>
+      </article>
+
+      <article class="review-card fade-in">
+        <img class="review-avatar" src="assets/avatars/olivia.png" alt="Olivia avatar">
+        <p class="stars">★★★★★</p>
+        <h3>Olivia</h3>
+        <p>“Kids adore seeing their designs printed as real boxes.”</p>
+      </article>
+
+      <article class="review-card fade-in">
+        <img class="review-avatar" src="assets/avatars/diego.png" alt="Diego avatar">
+        <p class="stars">★★★★★</p>
+        <h3>Diego</h3>
+        <p>“I built my robot and raced the digital version online.”</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+  <footer class="lego-footer">
+    <div class="footer-top">
+      <div class="footer-column">
+        <h4>About</h4>
+        <a href="#">AI LEGO Builder</a>
+        <a href="#">How it works</a>
+        <a href="#">Digital World</a>
+      </div>
+      <div class="footer-column">
+        <h4>Support</h4>
+        <a href="#">Help center</a>
+        <a href="#">Contact</a>
+        <a href="#">FAQ</a>
+      </div>
+      <div class="footer-column">
+        <h4>Legal</h4>
+        <a href="#">Imprint</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+      <div class="footer-column">
+        <h4>Follow</h4>
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+        <a href="#">Discord</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>
+        LEGO® is a trademark of the LEGO Group, which does not sponsor or
+        endorse this fan concept.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+
+
+</body>
+</html>

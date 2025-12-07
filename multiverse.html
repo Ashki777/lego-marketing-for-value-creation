@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Multiverse Hub – AI LEGO Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="lego-header">
+    <div class="lego-header-inner">
+      <div class="lego-left">
+        <a href="index.html#builder" class="logo-link">
+          <img src="assets/LOGO.png" alt="LEGO Logo" class="logo-img" />
+        </a>
+        <nav class="lego-nav">
+          <a href="index.html#builder" class="nav-link">Shop</a>
+          <a href="index.html#digital-world" class="nav-link">Discover</a>
+          <a href="index.html#footer" class="nav-link">Help</a>
+          <a href="index.html#builder" class="nav-link nav-pill">Christmas</a>
+        </nav>
+      </div>
+      <div class="lego-right">
+        <form class="nav-search" onsubmit="return false;">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="To research..." />
+        </form>
+        <button class="icon-btn" type="button" aria-label="Wishlist">
+          <span class="icon-heart">♡</span>
+        </button>
+        <a href="shopping.html" id="cartLink" class="icon-btn cart-link" aria-label="Cart">
+          <span class="cart-icon">🛒</span>
+          <span id="cart-count" class="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- MULTIVERSE HERO -->
+    <section class="multiverse-hero">
+      <div class="multiverse-hero-overlay"></div>
+      <div class="multiverse-hero-content">
+        <h1>Welcome to the Multiverse Hub</h1>
+        <p>Choose your world, sync your builds, and start your adventure.</p>
+        <button class="multiverse-primary-btn" onclick="window.location.href='#worlds'">
+          START PLAYING
+        </button>
+      </div>
+    </section>
+
+    <!-- WORLDS GRID -->
+    <section id="worlds" class="multiverse-worlds-section">
+      <div class="section-inner">
+        <h2>Choose Your World</h2>
+        <p class="section-subtitle">
+          Each world is a different playground for your AI‑generated sets and custom minifigs.
+        </p>
+        <div class="worlds-grid">
+          <article class="world-card">
+            <div class="world-image" style="background-image: url('assets/Lego_Harry_Potter_Years_1-4.webp');"></div>
+            <h3>Neo Brick City</h3>
+            <p>Race hover-bikes, hack neon billboards, and defend your custom districts.</p>
+            <button class="world-btn">Enter World</button>
+          </article>
+
+          <article class="world-card">
+            <div class="world-image" style="background-image: url('assets/Lego_Lord_of_the_Rings_cover.jpg');"></div>
+            <h3>Galactic Frontier</h3>
+            <p>Scan your ships, explore rogue planets, and trade rare power bricks.</p>
+            <button class="world-btn">Enter World</button>
+          </article>
+
+          <article class="world-card">
+            <div class="world-image" style="background-image: url('assets/O1gpT9zRh5UZFbeDWwTJ24DHyyarDjAC.webp');"></div>
+            <h3>Knightfall Valley</h3>
+            <p>Send your mechs and dragons into cinematic quests across brick-built realms.</p>
+            <button class="world-btn">Enter World</button>
+          </article>
+
+          <article class="world-card">
+            <div class="world-image" style="background-image: url('assets/full20090529164602.jpg');"></div>
+            <h3>Retro Arcade Zone</h3>
+            <p>Turn your sets into arcade challenges, speed runs, and co‑op boss fights.</p>
+            <button class="world-btn">Enter World</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SYNC YOUR CREATIONS -->
+    <section class="multiverse-sync-section">
+      <div class="section-inner sync-inner">
+        <div class="sync-text">
+          <h2>Sync Your Creations</h2>
+          <p>
+            Bring your physical builds and AI designs into the Multiverse in a few simple steps.
+          </p>
+          <ul class="sync-list">
+            <li><span>📷</span> Scan a real LEGO build to generate its digital twin.</li>
+            <li><span>🤖</span> Import sets designed in the AI Builder.</li>
+            <li><span>🧱</span> Save blueprints and power‑up parts to your digital locker.</li>
+            <li><span>🧑‍🚀</span> Customize your minifig avatar and equip unique gear.</li>
+          </ul>
+        </div>
+        <div class="sync-card-grid">
+          <div class="sync-card">
+            <h3>Scan &amp; Play</h3>
+            <p>Use your camera to pull your favorite real‑world creations into the Multiverse.</p>
+          </div>
+          <div class="sync-card">
+            <h3>AI‑Generated Sets</h3>
+            <p>Every AI build you create can instantly become a playable digital kit.</p>
+          </div>
+          <div class="sync-card">
+            <h3>Shared Worlds</h3>
+            <p>Invite friends, share access to your maps, and co‑build missions together.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INVENTORY PREVIEW -->
+    <section class="multiverse-inventory-section">
+      <div class="section-inner inventory-inner">
+        <div class="inventory-header">
+          <h2>Your Digital Locker</h2>
+          <p>All your characters, sets, and blueprints in one safe place.</p>
+        </div>
+        <div class="inventory-grid">
+          <article class="inventory-card">
+            <h3>Characters</h3>
+            <p>Track every avatar you’ve created across worlds.</p>
+            <span class="inventory-tag">Syncs with AI Builder</span>
+          </article>
+          <article class="inventory-card">
+            <h3>Sets &amp; Blueprints</h3>
+            <p>Save AI‑generated kits, mission builds, and special event sets.</p>
+            <span class="inventory-tag">Ready to print or play</span>
+          </article>
+          <article class="inventory-card">
+            <h3>Achievements</h3>
+            <p>Unlock badges, rare bricks, and season rewards.</p>
+            <span class="inventory-tag">Coming soon</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAFETY STRIP -->
+    <section class="multiverse-safety-section">
+      <div class="section-inner safety-inner">
+        <div class="safety-pill">
+          <h3>Safe‑by‑Design</h3>
+          <p>Our AI filters out inappropriate content before it becomes playable.</p>
+        </div>
+        <div class="safety-pill">
+          <h3>Your Creations, Your IP</h3>
+          <p>Your unique builds stay yours. They’re stored in a private digital locker.</p>
+        </div>
+        <div class="safety-pill">
+          <h3>Family‑Friendly Play</h3>
+          <p>Built with parents in mind: clear controls, privacy‑first, and kid‑friendly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="multiverse-final-cta">
+      <div class="multiverse-final-overlay"></div>
+      <div class="multiverse-final-content">
+        <h2>Ready to Enter Your World?</h2>
+        <p>Jump into the Multiverse and see your ideas come alive in seconds.</p>
+        <button class="multiverse-primary-btn" onclick="window.location.href='builder.html'">
+          BUILD A NEW SET
+        </button>
+      </div>
+    </section>
+  </main>
+
+<footer class="lego-footer">
+    <div class="footer-top">
+      <div class="footer-column">
+        <h4>About</h4>
+        <a href="#">AI LEGO Builder</a>
+        <a href="#">How it works</a>
+        <a href="#">Digital World</a>
+      </div>
+      <div class="footer-column">
+        <h4>Support</h4>
+        <a href="#">Help center</a>
+        <a href="#">Contact</a>
+        <a href="#">FAQ</a>
+      </div>
+      <div class="footer-column">
+        <h4>Legal</h4>
+        <a href="#">Imprint</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+      <div class="footer-column">
+        <h4>Follow</h4>
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+        <a href="#">Discord</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>
+        LEGO® is a trademark of the LEGO Group, which does not sponsor or
+        endorse this fan concept.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+
+
+</body>
+</html>
+</body>
+</html>

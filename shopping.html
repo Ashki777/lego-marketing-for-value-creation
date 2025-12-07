@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Your Cart – LEGO Builder</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.cart-container {
+  max-width: 900px;
+  margin: auto;
+  padding: 40px;
+}
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.cart-title { font-size: 20px; font-weight: bold; }
+.cart-description { font-size: 14px; opacity: 0.8; }
+.cart-price { color: #d62828; font-weight: bold; margin-top: 10px; }
+.remove-btn {
+  background: #ff0000;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.remove-btn:hover { background: #c40000; }
+.total-box {
+  font-size: 22px;
+  margin-top: 20px;
+  font-weight: bold;
+  text-align: right;
+}
+.checkout-btn {
+  background: #ffd500;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  float: right;
+  margin-top: 10px;
+}
+.checkout-btn:hover { background: #f5c400; }
+</style>
+</head>
+<body>
+
+<header class="lego-header">
+  <div class="lego-header-inner">
+    <div class="lego-left">
+      <a href="index.html" class="logo-link">
+        <img src="assets/LOGO.png" alt="LEGO Logo" class="logo-img" />
+      </a>
+      <nav class="lego-nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="builder.html" class="nav-link">Builder</a>
+        <a href="shopping.html" class="nav-link nav-pill">Shop</a>
+      </nav>
+    </div>
+    <div class="lego-right">
+      <form class="nav-search"><span class="search-icon">🔍</span><input placeholder="Search..." /></form>
+      <button class="icon-btn"><span>♡</span></button>
+      <a class="icon-btn cart-link" href="shopping.html">
+        <span class="cart-icon">🛒</span>
+        <span id="cart-count" class="cart-count">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="cart-container">
+  <div id="empty-cart" style="display:none; text-align:center; padding:80px 20px;">
+    <h2>Your cart is empty</h2>
+    <p style="opacity:0.7; max-width:400px; margin:auto;">
+      Start building your custom LEGO adventure! All your AI-created sets will appear here.
+    </p>
+    <a href="builder.html" 
+       style="display:inline-block;margin-top:25px;padding:14px 26px;
+              background:#ffd500;border-radius:10px;font-weight:bold;color:black;
+              text-decoration:none;">
+      Build a new set
+    </a>
+  </div>
+
+  <div id="cart-items"></div>
+  <div class="total-box">
+    Total: €<span id="total-price">0</span>
+  </div>
+  <button class="checkout-btn">Checkout</button>
+</div>
+
+<script>
+function updateCartCount(){
+  let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+  const el = document.getElementById("cart-count");
+  if (!el) return;
+  const qty = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+  el.textContent = qty;
+}
+
+
+
+function renderCart(){
+  let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+  const container = document.getElementById("cart-items");
+  const emptyUI = document.getElementById("empty-cart");
+  container.innerHTML="";
+
+  if(cart.length===0){
+    emptyUI.style.display="block";
+    document.getElementById("total-price").innerText="0";
+    updateCartCount();
+    return;
+  } else emptyUI.style.display="none";
+
+  let total=0;
+  cart.forEach(item=>{
+    const priceNum=Number(item.price)||0;
+    total += priceNum*(item.quantity||1);
+
+    const div=document.createElement("div");
+    div.className="cart-item";
+
+    div.innerHTML=`
+      <div>
+        <div class='cart-title'
+             style="cursor:pointer; display:flex; align-items:center; gap:6px;"
+             onclick="toggleDetail('det-${item.id}', 'arrow-${item.id}')">
+          <span id="arrow-${item.id}" style="font-size:18px;">▶</span>
+          ${item.title}
+        </div>
+
+        <div id="det-${item.id}" style="display:none; margin-top:10px; opacity:0.8;">
+          <div>${item.description}</div>
+          <div style='color:#d62828;font-weight:bold;margin-top:10px;'>€${priceNum.toFixed(2)}</div>
+          <div>Quantity: ${item.quantity||1}</div>
+        </div>
+      </div>
+
+      <button class='remove-btn' style="padding:8px 14px; min-width:80px;" onclick='removeItem(${item.id})'>Remove</button>
+    `;
+    container.appendChild(div);
+  });
+
+  document.getElementById("total-price").innerText=total.toFixed(2);
+  updateCartCount();
+}
+
+function toggleDetail(id, arrowId){
+  let el = document.getElementById(id);
+  let arrow = document.getElementById(arrowId);
+  const isHidden = (el.style.display === "none" || !el.style.display);
+  el.style.display = isHidden ? "block" : "none";
+  if (arrow) {
+    arrow.textContent = isHidden ? "▼" : "▶";
+  }
+}
+
+
+function removeItem(id){
+  let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+  cart = cart.filter(item => item.id !== id);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  renderCart();
+  updateCartCount();
+
+  const checkoutBtn = document.querySelector(".checkout-btn");
+  if (checkoutBtn){
+    checkoutBtn.addEventListener("click", () => {
+      alert("Checkout is a mock – school project flow complete!");
+    });
+  }
+});
+</script>
+
+<footer class="lego-footer">
+  <div class="footer-top">
+    <div class="footer-column">
+      <h4>About</h4>
+      <a href="#">AI LEGO Builder</a>
+      <a href="#">How it works</a>
+      <a href="#">Digital World</a>
+    </div>
+    <div class="footer-column">
+      <h4>Support</h4>
+      <a href="#">Help center</a>
+      <a href="#">Contact</a>
+      <a href="#">FAQ</a>
+    </div>
+    <div class="footer-column">
+      <h4>Legal</h4>
+      <a href="#">Imprint</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+    <div class="footer-column">
+      <h4>Follow</h4>
+      <a href="#">Instagram</a>
+      <a href="#">YouTube</a>
+      <a href="#">Discord</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    LEGO® fan project – Not affiliated with LEGO Group
+  </div>
+</footer>
+
+</body>
+</html>

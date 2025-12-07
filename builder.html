@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Builder – Design Your LEGO Set</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+
+<style>
+.builder-main {
+    width: 100%;
+}
+
+
+.hero-background {
+    width: 100%;
+    min-height: calc(100vh - 160px);
+    background-image: url('assets/builder-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 0;
+}
+
+
+.builder-content {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(6px);
+    border-radius: 16px;
+    padding: 40px;
+    max-width: 900px;
+    width: 90%;
+    box-shadow: 0px 5px 20px rgba(0,0,0,0.15);
+}
+
+
+.text-box{
+  background: rgba(255,255,255,0.65);
+  padding:20px;
+  border-radius:16px;
+  backdrop-filter: blur(4px);
+}
+
+
+<style>
+html, body {
+  margin:0 !important;
+  padding:0 !important;
+  width:100%;
+  height:auto;
+}
+nav, footer {
+  margin:0 !important;
+  padding:0 !important;
+}
+.hero-background {
+    position: relative;
+    width: 100vw;
+    min-height: calc(100vh - 140px);
+    margin: 0;
+    padding: 0;
+    background-image: url('assets/builder-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+.builder-content {
+    margin-top:0 !important;
+}
+
+.text-box{
+  background: rgba(255,255,255,0.65);
+  padding:20px;
+  border-radius:16px;
+  backdrop-filter: blur(4px);
+}
+
+</style>
+
+</head>
+
+<body class="builder-page">
+
+  <!-- NAVBAR (same as home) -->
+  <header class="lego-header">
+    <div class="lego-header-inner">
+      <div class="lego-left">
+        <a href="index.html" class="logo-link">
+          <img src="assets/LOGO.png" alt="LEGO Logo" class="logo-img" />
+        </a>
+        <nav class="lego-nav">
+          <a href="#builder" class="nav-link">Shop</a>
+          <a href="#digital-world" class="nav-link">Discover</a>
+          <a href="#footer" class="nav-link">Help</a>
+          <a href="#builder" class="nav-link nav-pill">Christmas</a>
+        </nav>
+      </div>
+      <div class="lego-right">
+        <form class="nav-search" onsubmit="return false;">
+          <span class="search-icon">🔍</span>
+          <input type="text" placeholder="To research..." />
+        </form>
+        <button class="icon-btn" type="button" aria-label="Wishlist">
+          <span class="icon-heart">♡</span>
+        </button>
+        <a href="shopping.html" id="cartLink" class="icon-btn cart-link" aria-label="Cart">
+          <span class="cart-icon">🛒</span>
+          <span id="cart-count" class="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="builder-main">
+    <section class="hero-background">
+      <div class="builder-hero-inner">
+        <div class="builder-copy">
+<div class="text-box">
+          <p class="builder-kicker">AI LEGO Builder</p>
+          <h1 class="builder-heading">Describe it once. We&apos;ll build your multiverse set.</h1>
+          <p class="builder-subtitle">
+            Turn your wildest ideas into ready-to-build LEGO sets and digital avatars.
+            AI helps you design the model, estimate the price, and send it straight into the LEGO Multiverse.
+          </p>
+
+          <ul class="builder-features">
+            <li>🧱 Smart, kid-safe AI suggestions for bricks and scenes.</li>
+            <li>🎮 Sync your set into games like LEGO 2K Drive.</li>
+            <li>📦 Get a price estimate and a box-ready description.</li>
+          </ul>
+</div>
+        </div>
+
+        <div class="builder-panel">
+          <div class="builder-fig builder-fig-left">
+            
+          </div>
+          <div class="builder-fig builder-fig-top">
+            
+          </div>
+          <div class="builder-fig builder-fig-right">
+            
+          </div>
+
+          <div class="hero-chatbox">
+            <label for="idea" class="chat-label">Describe your dream LEGO set:</label>
+            <textarea
+              id="idea"
+              class="chat-input"
+              placeholder="Example: A futuristic city with flying cars and robot dogs..."
+            ></textarea>
+            <button class="chat-button" id="generateBtn">Generate my LEGO set</button>
+
+            <div class="chat-output">
+              <h3>Your AI concept</h3>
+              <p id="chatStatus" class="chat-status"></p>
+              <p id="aiResult" class="chat-output-text">
+                Your custom LEGO set description will appear here.
+              </p>
+              <p class="chat-price">
+                <span id="price-label">Estimated price: <span id="price-value">€—</span></span>
+                <button id="addToCart" class="add-cart-inline">Add to cart 🛒</button>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+  </main>
+
+  <script src="script.js"></script>
+</div></div>
+<footer class="lego-footer">
+    <div class="footer-top">
+      <div class="footer-column">
+        <h4>About</h4>
+        <a href="#">AI LEGO Builder</a>
+        <a href="#">How it works</a>
+        <a href="#">Digital World</a>
+      </div>
+      <div class="footer-column">
+        <h4>Support</h4>
+        <a href="#">Help center</a>
+        <a href="#">Contact</a>
+        <a href="#">FAQ</a>
+      </div>
+      <div class="footer-column">
+        <h4>Legal</h4>
+        <a href="#">Imprint</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+      <div class="footer-column">
+        <h4>Follow</h4>
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+        <a href="#">Discord</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>
+        LEGO® is a trademark of the LEGO Group, which does not sponsor or
+        endorse this fan concept.
+      </p>
+    </div>
+  </footer>
+
+
+
+</body>
+</html>

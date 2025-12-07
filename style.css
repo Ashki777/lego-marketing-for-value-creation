@@ -1,0 +1,1997 @@
+html { scroll-behavior: smooth; }
+
+
+:root {
+  --lego-yellow: #ffcf00;
+  --lego-red: #da291c;
+  --lego-blue: #0055bf;
+  --lego-black: #000000;
+  --lego-white: #ffffff;
+  --bg-soft: #f5fbff;
+  --card-radius: 18px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #222;
+  background: var(--bg-soft);
+}
+
+/* HEADER / NAVBAR */
+
+.lego-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--lego-yellow);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.15);
+}
+
+.lego-header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 1.5rem;
+}
+
+.logo-wrap {
+  background: var(--lego-red);
+  border-radius: 12px;
+  padding: 0.25rem 0.4rem;
+  display: flex;
+  align-items: center;
+}
+
+.logo-img {
+  height: 40px;
+  display: block;
+}
+
+..lego-nav {
+  display: flex;
+  gap: 1.25rem;
+  font-weight: 600;
+}
+
+.lego-nav a {
+  text-decoration: none;
+  color: #111;
+  font-size: 0.95rem;
+}
+
+.lego-nav a:hover {
+  text-decoration: underline;
+}
+
+/* GENERAL SECTION STYLES */
+
+main section {
+  scroll-margin-top: 72px;
+}
+
+.section-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+}
+
+/* HERO */
+
+.hero-section {
+  position: relative;
+  min-height: 80vh;
+  background: url("assets/hero_new.jpg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(0, 0, 0, 0.65),
+    rgba(0, 0, 0, 0.35),
+    rgba(0, 0, 0, 0.15)
+  );
+}
+
+.hero-content {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  color: var(--lego-white);
+}
+
+.hero-text h1 {
+  font-size: clamp(2.2rem, 3vw + 1rem, 3.4rem);
+}
+
+.hero-text p {
+  font-size: 1.05rem;
+  max-width: 32rem;
+}
+
+.hero-chatbox {
+  background: #fefefe;
+  color: #111;
+  padding: 1.5rem;
+  border-radius: var(--card-radius);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  max-width: 420px;
+}
+
+.chat-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.chat-input {
+  width: 100%;
+  min-height: 110px;
+  resize: vertical;
+  border-radius: 12px;
+  border: 2px solid #ddd;
+  padding: 0.75rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  margin-bottom: 0.75rem;
+}
+
+.chat-input:focus {
+  outline: none;
+  border-color: var(--lego-red);
+}
+
+.chat-button {
+  display: inline-block;
+  background: var(--lego-red);
+  color: var(--lego-white);
+  border: none;
+  border-radius: 999px;
+  padding: 0.65rem 1.4rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #8f1b13;
+}
+
+.chat-button:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 #8f1b13;
+}
+
+.chat-output {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #eee;
+}
+
+.chat-output h3 {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #666;
+}
+
+.chat-output-text {
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+}
+
+.chat-price {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.chat-price span {
+  color: var(--lego-blue);
+}
+
+/* HOW IT WORKS */
+
+.how-section {
+  background: linear-gradient(135deg, #ffffff, #fff7d6);
+}
+
+.how-section h2 {
+  font-size: 2rem;
+}
+
+.section-subtitle {
+  color: #555;
+  margin-bottom: 2rem;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.step-card {
+  background: var(--lego-white);
+  border-radius: var(--card-radius);
+  padding: 1.25rem 1.25rem 1.5rem;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.08);
+  border: 2px solid #ffe36a;
+}
+
+.step-number {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--lego-yellow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+/* DIGITAL WORLD */
+
+.digital-section {
+  position: relative;
+  min-height: 420px;
+  overflow: hidden;
+}
+
+.digital-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.3s ease;
+}
+
+.digital-bg-1 {
+  background-image: url("assets/DIGITAL WORLD.jpg");
+}
+.digital-bg-2 {
+  background-image: url("assets/DIGITAL WORLD (2).jpg");
+}
+.digital-bg-3 {
+  background-image: url("assets/2490-action_figure-video_game_software-lego-games-the_lord_of_the_rings-x750.jpg");
+}
+
+.digital-bg.active {
+  opacity: 1;
+}
+
+.digital-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(0, 0, 0, 0.7),
+    rgba(0, 0, 0, 0.4),
+    rgba(0, 0, 0, 0.6)
+  );
+}
+
+.digital-content {
+  position: relative;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+  color: var(--lego-white);
+}
+
+.digital-content h2 {
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.digital-content p {
+  max-width: 34rem;
+}
+
+.digital-list {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 1.25rem;
+}
+
+.digital-list li {
+  position: relative;
+  padding-left: 1.4rem;
+  margin-bottom: 0.55rem;
+}
+
+.digital-list li::before {
+  content: "◼";
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  color: var(--lego-yellow);
+}
+
+.digital-note {
+  margin-top: 1.2rem;
+  font-weight: 600;
+}
+
+/* NEXT STEP CTA */
+
+.next-step-section {
+  background: linear-gradient(135deg, #e6f3ff, #fff);
+}
+
+.next-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.next-text h2 {
+  font-size: 1.9rem;
+}
+
+.next-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.highlight {
+  background: var(--lego-white);
+  border-radius: var(--card-radius);
+  padding: 1rem;
+  border: 2px solid #cfe5ff;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.06);
+}
+
+.next-card {
+  background: var(--lego-yellow);
+  border-radius: var(--card-radius);
+  padding: 1.5rem;
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.15);
+  border: 3px solid var(--lego-red);
+}
+
+.primary-btn {
+  display: inline-block;
+  margin-top: 0.75rem;
+  background: var(--lego-red);
+  color: var(--lego-white);
+  padding: 0.65rem 1.4rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 4px 0 #8f1b13;
+}
+
+/* REVIEWS */
+
+.reviews-section {
+  background: #ffffff;
+}
+
+.reviews-section h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+}
+
+.review-card {
+  background: #f7f7f7;
+  border-radius: var(--card-radius);
+  padding: 1.25rem 1.4rem;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.06);
+}
+
+.stars {
+  margin: 0 0 0.4rem;
+  color: #f4b000;
+}
+
+/* FOOTER */
+
+.lego-footer {
+  background: #111;
+  color: #eee;
+  font-size: 0.85rem;
+}
+
+.footer-top {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.25rem 1.5rem 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1.5rem;
+}
+
+.footer-column h4 {
+  margin-top: 0;
+  margin-bottom: 0.7rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.footer-column a {
+  display: block;
+  text-decoration: none;
+  color: #bbb;
+  margin-bottom: 0.35rem;
+}
+
+.footer-column a:hover {
+  color: #fff;
+}
+
+.footer-bottom {
+  border-top: 1px solid #333;
+  padding: 0.9rem 1.5rem 1.2rem;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .lego-header-inner {
+    flex-direction: row;
+    gap: 0.75rem;
+  }
+
+  ..lego-nav {
+    font-size: 0.8rem;
+    gap: 0.75rem;
+  }
+
+  .hero-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-chatbox {
+    max-width: 100%;
+  }
+
+  .next-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* Enhanced step and highlight boxes */
+.step-card, .highlight, .next-card {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.step-card:hover, .highlight:hover, .next-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+}
+
+/* Align right CTA box */
+.next-inner {
+  align-items: start;
+}
+
+.next-card { padding-top:20px !important; padding-bottom:20px !important; }
+
+.next-card {
+  padding-top: 10px !important;
+  padding-bottom: 20px !important;
+}
+
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.add-cart-inline {
+    background: #e63946;
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.add-cart-inline:hover {
+    background: #cc2f3c;
+}
+
+.cart-nav {
+    position: relative;
+}
+
+.cart-link {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 0 10px;
+    font-size: 1.3rem;
+    text-decoration: none;
+    color: white;
+}
+
+.cart-link:hover {
+    opacity: 0.8;
+}
+
+.cart-count {
+    background-color: #ff3d3d;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 0.75rem;
+    position: absolute;
+    top: -5px;
+    right: -5px;
+}
+
+
+/* === Enhanced LEGO-style navbar === */
+
+.lego-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--lego-yellow);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+}
+
+.lego-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.35rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+}
+
+.logo-img {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
+.lego-left {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.lego-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.lego-nav .nav-link {
+  color: #111;
+  text-decoration: none;
+}
+
+.lego-nav .nav-link:hover {
+  text-decoration: underline;
+}
+
+.nav-pill {
+  background: #ffffff;
+  color: #c62828;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.15);
+}
+
+.nav-pill:hover {
+  text-decoration: none;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+  transform: translateY(1px);
+}
+
+.lego-right {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-left: auto;
+}
+
+.nav-search {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.25rem 0.9rem;
+  min-width: 260px;
+}
+
+.nav-search .search-icon {
+  font-size: 0.9rem;
+  margin-right: 0.5rem;
+  opacity: 0.7;
+}
+
+.nav-search input {
+  border: none;
+  outline: none;
+  font-size: 0.85rem;
+  width: 100%;
+}
+
+.icon-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem;
+  font-size: 1.2rem;
+}
+
+.icon-heart {
+  font-size: 1.1rem;
+}
+
+.cart-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.cart-count {
+  background-color: #000;
+  color: #fff;
+  border-radius: 50%;
+  padding: 1px 6px;
+  font-size: 0.7rem;
+  position: absolute;
+  top: -4px;
+  right: -6px;
+}
+
+/* Make sections account for sticky header */
+main section {
+  scroll-margin-top: 80px;
+}
+
+
+
+/* NEW HOW IT WORKS SECTION */
+.how-section { padding:4rem 0; background:#fff; }
+.how-title { text-align:center; font-size:2rem; color:#d01818; margin-bottom:2.5rem; }
+.how-card { display:flex; gap:2rem; padding:2.5rem; border-radius:24px; margin-bottom:2.5rem; box-shadow:0 18px 40px rgba(0,0,0,0.12);}
+.how-card-1{background:#ffc928;color:#222;}
+.how-card-2{background:#7c3aed;color:#fff;}
+.how-card-3{background:#e11d2f;color:#fff;}
+.how-card-reverse{flex-direction:row-reverse;}
+.how-step-badge{width:40px;height:40px;border-radius:50%;background:#fff;color:#e11d2f;
+display:flex;align-items:center;justify-content:center;font-weight:700;}
+.how-card-image img{max-width:360px;border-radius:18px;}
+@media(max-width:900px){.how-card,.how-card-reverse{flex-direction:column;}}
+
+
+/* INLINE NUMBER AND TITLE */
+.how-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.how-title-row h3 {
+  margin: 0;
+}
+
+
+/* VERTICAL CENTERING UPDATE */
+.how-card {
+  align-items: center;
+}
+
+.how-card-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+
+.build-now-btn {
+  background: linear-gradient(135deg, #ff3131, #ff9a00);
+  color: white;
+  font-size: 1.4rem;
+  padding: 1rem 2.5rem;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+  transition: transform .2s, box-shadow .2s;
+}
+.build-now-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+}
+.builder-title {
+  text-align:center;
+  margin-top:2rem;
+  font-size:2rem;
+  color:#d01818;
+}
+.builder-chat-wrapper { 
+  max-width:600px; 
+  margin:2rem auto; 
+}
+
+
+.build-now-hero-btn {
+  position:absolute;
+  top:50%;
+  right:5%;
+  transform:translateY(-50%);
+  background:linear-gradient(135deg,#ff3131,#ff9a00);
+  color:#fff;
+  font-size:1.6rem;
+  padding:1.2rem 3rem;
+  border:none;
+  border-radius:16px;
+  cursor:pointer;
+  font-weight:800;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+  transition:0.2s;
+  z-index:20;
+}
+.build-now-hero-btn:hover {
+  transform:translateY(-54%);
+  box-shadow:0 16px 35px rgba(0,0,0,0.45);
+}
+.hero-section {
+  position:relative;
+}
+.builder-title {
+  text-align:center;
+  margin-top:2rem;
+  font-size:2rem;
+  color:#d01818;
+}
+.builder-chat-wrapper {
+  max-width:600px;
+  margin:2rem auto;
+}
+
+
+.trust-section {
+  background:#f5f5f5;
+  padding:4rem 2rem;
+}
+.trust-grid {
+  display:flex;
+  justify-content:space-around;
+  align-items:flex-start;
+  gap:2rem;
+  text-align:center;
+}
+.trust-item {
+  max-width:300px;
+}
+.trust-icon {
+  font-size:3rem;
+  margin-bottom:1rem;
+}
+.blue-icon { color:#1e40af; }
+.yellow-icon { color:#ca8a04; }
+.red-icon { color:#dc2626; }
+.trust-item h3 {
+  color:#d01818;
+  margin-bottom:1rem;
+}
+
+
+.enter-multiverse-btn {
+  background: linear-gradient(135deg,#ff1e1e,#ff7a00);
+  color:white;
+  padding:1rem 2.5rem;
+  font-size:1.2rem;
+  border:none;
+  border-radius:50px;
+  cursor:pointer;
+  font-weight:700;
+  margin-top:1.5rem;
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+  transition:0.2s;
+}
+.enter-multiverse-btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 15px 30px rgba(0,0,0,0.45);
+}
+
+
+
+/* Figurines */
+.how-card { position: relative; overflow: visible; }
+.fig-1, .fig-2, .fig-3 { position:absolute; width:28%; max-width:160px; pointer-events:none; }
+
+/* Step1 top-right */
+.fig-1 { top:-20px; right:-25px; transform:rotate(-10deg); }
+
+/* Step2 left side */
+.fig-2 { top:20px; left:-30px; transform:rotate(6deg); }
+
+/* Step3 bottom-right */
+.fig-3 { bottom:-25px; right:-20px; transform:rotate(-4deg); }
+
+/* Responsive */
+@media(max-width:900px){
+  .fig-1, .fig-2, .fig-3 { width:22%; }
+  .fig-2 { left:-20px; }
+}
+
+
+
+/* HOW IT WORKS LEGO FIGURINES */
+.how-card {
+  position: relative;
+  overflow: visible;
+}
+.how-card-text,
+.how-card-image {
+  position: relative;
+  z-index: 2;
+}
+.hw-fig {
+  position: absolute;
+  width: 18%;
+  max-width: 110px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Card 1 */
+.card1-left {
+  left: -40px;
+  top: 55%;
+  transform: translateY(-50%) rotate(-10deg);
+}
+.card1-right {
+  right: -40px;
+  top: 35%;
+  transform: translateY(-50%) rotate(8deg);
+}
+
+/* Card 2 */
+.card2-left {
+  left: -42px;
+  top: 40%;
+  transform: translateY(-50%) rotate(-6deg);
+}
+.card2-right {
+  right: -42px;
+  top: 60%;
+  transform: translateY(-50%) rotate(6deg);
+}
+
+/* Card 3 */
+.card3-left {
+  left: -38px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-4deg);
+}
+.card3-right {
+  right: -38px;
+  top: 45%;
+  transform: translateY(-50%) rotate(10deg);
+}
+
+@media (max-width: 900px) {
+  .hw-fig {
+    width: 16%;
+    max-width: 90px;
+  }
+}
+
+@media (max-width: 700px) {
+  .card1-right,
+  .card2-right,
+  .card3-right {
+    display: none; /* keep layout clean on small screens */
+  }
+  .hw-fig {
+    width: 18%;
+    max-width: 80px;
+  }
+}
+
+
+
+/* BEHIND-THE-CARD FIGURES */
+.how-card {
+    position: relative;
+    z-index: 2;
+    overflow: visible;
+}
+
+.hw-fig {
+    position: absolute;
+    width: 28%; /* 25% bigger than previous ~22% */
+    max-width: 150px;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.98;
+}
+
+/* Card 1 */
+.fig1-left {
+    left: -55px;
+    top: 45%;
+    transform: translateY(-50%) rotate(-12deg);
+    z-index: 0;
+}
+.fig1-right {
+    right: -55px;
+    top: 38%;
+    transform: translateY(-50%) rotate(8deg);
+    z-index: 0;
+}
+
+/* Card 2 */
+.fig2-left {
+    left: -55px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-6deg);
+    z-index: 0;
+}
+.fig2-right {
+    right: -55px;
+    top: 60%;
+    transform: translateY(-50%) rotate(10deg);
+    z-index: 0;
+}
+
+/* Card 3 */
+.fig3-left {
+    left: -55px;
+    top: 48%;
+    transform: translateY(-50%) rotate(-8deg);
+    z-index: 0;
+}
+.fig3-right {
+    right: -55px;
+    top: 41%;
+    transform: translateY(-50%) rotate(6deg);
+    z-index: 0;
+}
+
+@media(max-width: 900px){
+    .hw-fig { width: 24%; max-width: 120px; }
+}
+
+
+
+/* v29 adjustments: shadow and refined figurines */
+.how-card {
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* base */
+.hw-fig {
+  position: absolute;
+  width: 28%;
+  max-width: 150px;
+  pointer-events:none;
+  z-index:0;
+  transform-origin: bottom center;
+}
+
+/* right side smaller */
+.fig1-right, .fig2-right, .fig3-right {
+  width:25%;
+}
+
+/* positions refined */
+.fig1-left { left:-60px; top:55%; transform:translateY(-50%) rotate(-10deg); }
+.fig1-right { right:-60px; top:45%; transform:translateY(-50%) rotate(8deg); }
+
+.fig2-left { left:-60px; top:50%; transform:translateY(-50%) rotate(-8deg); }
+.fig2-right { right:-60px; top:60%; transform:translateY(-50%) rotate(10deg); }
+
+.fig3-left { left:-60px; top:55%; transform:translateY(-50%) rotate(-6deg); }
+.fig3-right { right:-60px; top:50%; transform:translateY(-50%) rotate(8deg); }
+
+
+
+
+/* v30 figurine behind-box mask + z-index fix */
+.hw-fig {
+  z-index:0;
+  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+}
+
+/* card above figs */
+.how-card {
+  position: relative;
+  z-index:5;
+  overflow:visible;
+}
+
+/* Right-side adjustments */
+.fig1-right, .fig2-right, .fig3-right {
+  top: calc(50% + 20px); /* lower slightly */
+  width:24%; /* ~10% smaller */
+}
+
+/* Fine tune box1 gamer */
+.fig1-right {
+  top: 60%;
+  transform: translateY(-50%) rotate(6deg);
+}
+
+
+
+
+/* v31: Side figurines (unique, outside box) */
+
+
+.how-card {
+  position: relative;
+}
+
+/* Unique placement for each */
+.fig1 {
+  right: -160px;
+  top: 10%;
+  transform: rotate(4deg);
+}
+
+.fig2 {
+  left: -160px;
+  top: 20%;
+  transform: rotate(-6deg);
+}
+
+.fig3 {
+  right: -160px;
+  top: 25%;
+  transform: rotate(8deg);
+}
+
+/* Mobile cleanup */
+@media(max-width: 900px){
+  
+}
+
+
+
+
+/* v32 SIDE FIGURES — 6 UNIQUE, MEDIUM-LARGE SIZE */
+
+
+/* Each card relative */
+.how-card { position: relative; }
+
+/* Card 1 */
+.figL1 { left: -150px; top: 15%; transform: rotate(-8deg); }
+.figR1 { right: -150px; top: 12%; transform: rotate(10deg); }
+
+/* Card 2 */
+.figL2 { left: -150px; top: 18%; transform: rotate(-6deg); }
+.figR2 { right: -150px; top: 20%; transform: rotate(8deg); }
+
+/* Card 3 */
+.figL3 { left: -150px; top: 20%; transform: rotate(-10deg); }
+.figR3 { right: -150px; top: 15%; transform: rotate(6deg); }
+
+/* Mobile cleanup */
+@media(max-width: 900px){
+    
+}
+
+
+
+/* v33: FIX - 2 figurines per card, each aligned correctly */
+
+
+.how-card { position: relative; }
+
+/* Card 1 */
+.figL1 { left: -150px; top: 35%; transform: translateY(-50%) rotate(-8deg); }
+.figR1 { right: -150px; top: 35%; transform: translateY(-50%) rotate(8deg); }
+
+/* Card 2 */
+.figL2 { left: -150px; top: 35%; transform: translateY(-50%) rotate(-8deg); }
+.figR2 { right: -150px; top: 35%; transform: translateY(-50%) rotate(8deg); }
+
+/* Card 3 */
+.figL3 { left: -150px; top: 35%; transform: translateY(-50%) rotate(-8deg); }
+.figR3 { right: -150px; top: 35%; transform: translateY(-50%) rotate(8deg); }
+
+@media(max-width:900px){
+    
+}
+
+
+
+
+/* v34 clean unique figurines */
+
+
+.how-card { position:relative; }
+
+/* uniform placement */
+.figL1, .figL2, .figL3 {
+  left:-150px;
+  top:35%;
+  transform:translateY(-50%) rotate(-8deg);
+}
+
+.figR1, .figR2, .figR3 {
+  right:-150px;
+  top:35%;
+  transform:translateY(-50%) rotate(8deg);
+}
+
+@media(max-width:900px){
+  
+}
+
+
+
+/* v36 FINAL figurines placement */
+
+.how-card{position:relative;}
+.figL1,.figL2,.figL3{
+  left:-150px;
+  top:50%;
+  transform:translateY(-50%) rotate(-8deg);
+}
+.figR1,.figR2,.figR3{
+  right:-150px;
+  top:50%;
+  transform:translateY(-50%) rotate(8deg);
+}
+@media(max-width:900px){
+  
+}
+
+
+/* v37 uniform figurine sizing */
+.side-fig {
+    position:absolute;
+    height:230px;   /* uniform size (Option A) */
+    width:auto;
+    pointer-events:none;
+    z-index:5;
+    opacity:0.97;
+    transform-origin:center;
+}
+.how-card { position:relative; }
+
+/* keep same placement */
+.figL1,.figL2,.figL3{
+  left:-150px;
+  top:50%;
+  transform:translateY(-50%) rotate(-8deg);
+}
+.figR1,.figR2,.figR3{
+  right:-150px;
+  top:50%;
+  transform:translateY(-50%) rotate(8deg);
+}
+
+@media(max-width:900px){
+  .side-fig{display:none;}
+}
+
+
+/* Reviews Section */
+.reviews-section {
+  max-width:1200px;
+  margin:80px auto;
+  padding:20px;
+  text-align:center;
+}
+
+.reviews-title {
+  font-size:32px;
+  font-weight:700;
+  margin-bottom:40px;
+}
+
+.reviews-grid {
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:30px;
+}
+
+.review-card {
+  background:#ffffff;
+  border-radius:20px;
+  padding:25px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  text-align:left;
+}
+
+.review-card h4 {
+  margin-top:10px;
+  font-weight:600;
+}
+
+.stars {
+  color:#fbbf24;
+  font-size:18px;
+}
+
+/* Responsive */
+@media(max-width:900px){
+  .reviews-grid { grid-template-columns:1fr; }
+}
+
+.review-avatar {
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  object-fit:cover;
+  margin-bottom:12px;
+  box-shadow:0 3px 8px rgba(0,0,0,0.25);
+}
+
+.review-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+}
+
+.fade-in {
+  opacity:0;
+  transform: translateY(25px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.fade-in.visible {
+  opacity:1;
+  transform: translateY(0);
+}
+
+/* =========================
+   AI BUILDER PAGE
+   ========================= */
+.builder-page {
+  background: var(--bg-soft);
+}
+
+.builder-main {
+  padding: 5rem 1.5rem 4rem;
+}
+
+.builder-hero {
+  max-width: 1160px;
+  margin: 0 auto 4rem;
+}
+
+.builder-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.builder-copy {
+  max-width: 520px;
+}
+
+.builder-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.8rem;
+  color: var(--lego-red);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.builder-heading {
+  font-size: 2.4rem;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.builder-subtitle {
+  font-size: 1rem;
+  color: #444;
+  margin-bottom: 1.4rem;
+}
+
+.builder-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.builder-panel {
+  position: relative;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.builder-fig {
+  position: absolute;
+  z-index: 2;
+}
+
+.builder-fig img {
+  width: 90px;
+  filter: drop-shadow(0 10px 18px rgba(0,0,0,0.4));
+}
+
+.builder-fig-left {
+  left: -70px;
+  bottom: 40px;
+}
+
+.builder-fig-top {
+  left: 40%;
+  top: -80px;
+  transform: translateX(-50%);
+}
+
+.builder-fig-right {
+  right: -70px;
+  top: 90px;
+}
+
+.hero-chatbox {
+  position: relative;
+  z-index: 1;
+}
+
+/* Secondary section */
+
+.builder-secondary {
+  background: #ffffff;
+  padding: 3rem 0;
+}
+
+.builder-secondary-inner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.builder-secondary-card {
+  background: #fafafa;
+  border-radius: var(--card-radius);
+  padding: 1.6rem 1.4rem;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+}
+
+.builder-secondary-card h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.05rem;
+}
+
+.builder-secondary-card p {
+  font-size: 0.9rem;
+  color: #444;
+}
+
+/* Responsive tweaks */
+
+@media (max-width: 960px) {
+  .builder-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .builder-panel {
+    margin-top: 1rem;
+  }
+  .builder-fig-left {
+    left: -40px;
+  }
+  .builder-fig-right {
+    right: -40px;
+  }
+}
+
+@media (max-width: 720px) {
+  .builder-main {
+    padding-top: 4.5rem;
+  }
+  .builder-heading {
+    font-size: 1.9rem;
+  }
+  .builder-fig img {
+    width: 70px;
+  }
+  .builder-fig-top {
+    top: -60px;
+  }
+  .builder-secondary-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+html, body {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-container {
+  flex: 1;
+}
+
+
+html, body { height:100%; margin:0; padding:0; display:flex; flex-direction:column; }
+.cart-container { flex:1; }
+footer { margin-top:auto; }
+
+
+/* FORCE shopping cart title alignment */
+.cart-container > h1,
+.cart-header {
+    text-align: left !important;
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+}
+
+/* Force full-width hero on builder page */
+.builder-main {
+    padding: 0 !important;
+}
+
+
+/* MULTIVERSE HUB PAGE */
+
+.multiverse-hero {
+  position: relative;
+  min-height: 420px;
+  background-image: url('assets/multiverse-final-banner.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--lego-white);
+  overflow: hidden;
+}
+
+.multiverse-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0,0,0,0.1), rgba(0,0,0,0.75));
+}
+
+.multiverse-hero-content {
+  position: relative;
+  padding: 3rem 1.5rem;
+  max-width: 720px;
+}
+
+.multiverse-hero-content h1 {
+  font-size: clamp(2.2rem, 4vw, 2.8rem);
+  margin-bottom: 0.75rem;
+}
+
+.multiverse-hero-content p {
+  font-size: 1.05rem;
+  margin-bottom: 1.5rem;
+}
+
+.multiverse-primary-btn {
+  border: none;
+  background: #3a4f8a;
+  color: var(--lego-white);
+  padding: 0.9rem 1.9rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #dff2ff;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s;
+}
+
+.multiverse-primary-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 0 #dff2ff;
+  background: #dff2ff;
+}
+
+/* Worlds grid */
+
+.multiverse-worlds-section {
+  padding: 3rem 1.5rem 3.5rem;
+  background: #e9f5ff;
+  color: var(--lego-white);
+}
+
+.multiverse-worlds-section .section-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.multiverse-worlds-section h2 {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+}
+
+.section-subtitle {
+  margin-bottom: 1.8rem;
+  max-width: 640px;
+}
+
+.worlds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+}
+
+.world-card {
+  background: radial-gradient(circle at top, rgba(96, 165, 250, 0.35), rgba(58, 79, 138, 0.85));
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.7);
+}
+
+.world-image {
+  height: 150px;
+  background-size: cover;
+  background-position: center;
+}
+
+.world-card h3 {
+  font-size: 1.15rem;
+  margin: 1rem 1.1rem 0.35rem;
+}
+
+.world-card p {
+  font-size: 0.95rem;
+  margin: 0 1.1rem 0.85rem;
+}
+
+.world-btn {
+  margin: 0 1.1rem 1.1rem;
+  align-self: flex-start;
+  border-radius: 999px;
+  border: none;
+  padding: 0.55rem 1.3rem;
+  background: var(--lego-yellow);
+  color: #3a4f8a;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #b39300;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.world-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #b39300;
+}
+
+/* Sync section */
+
+.multiverse-sync-section {
+  background: #dff2ff;
+  padding: 3rem 1.5rem;
+  color: var(--lego-white);
+}
+
+.sync-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+  gap: 2.5rem;
+}
+
+.sync-text h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.6rem;
+}
+
+.sync-text p {
+  margin-bottom: 1rem;
+}
+
+.sync-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sync-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.96rem;
+}
+
+.sync-list li span {
+  font-size: 1.15rem;
+  line-height: 1.1;
+}
+
+.sync-card-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.sync-card {
+  background: radial-gradient(circle at top left, rgba(248, 250, 252, 0.06), rgba(58, 79, 138, 0.85));
+  border-radius: 16px;
+  padding: 1.1rem 1.1rem 1.2rem;
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  box-shadow: 0 16px 30px rgba(15, 23, 42, 0.7);
+}
+
+/* Inventory */
+
+.multiverse-inventory-section {
+  background: #dff2ff;
+  padding: 2.8rem 1.5rem 3.2rem;
+  color: var(--lego-white);
+}
+
+.inventory-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.inventory-header h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.4rem;
+}
+
+.inventory-header p {
+  margin-bottom: 1.4rem;
+}
+
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.3rem;
+}
+
+.inventory-card {
+  background: radial-gradient(circle at top, rgba(251, 191, 36, 0.2), rgba(58, 79, 138, 0.9));
+  border-radius: 16px;
+  padding: 1.3rem 1.2rem 1.4rem;
+  border: 1px solid rgba(253, 224, 71, 0.65);
+  box-shadow: 0 18px 32px rgba(15, 23, 42, 0.8);
+}
+
+.inventory-card h3 {
+  margin-bottom: 0.45rem;
+}
+
+.inventory-tag {
+  display: inline-flex;
+  margin-top: 0.7rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 224, 71, 0.8);
+  font-size: 0.8rem;
+}
+
+/* Safety strip */
+
+.multiverse-safety-section {
+  background: #dff2ff;
+  padding: 2.4rem 1.5rem 3rem;
+  color: var(--lego-white);
+}
+
+.safety-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1rem;
+}
+
+.safety-pill {
+  background: radial-gradient(circle at top left, rgba(96, 165, 250, 0.25), rgba(58, 79, 138, 0.9));
+  border-radius: 999px;
+  padding: 1rem 1.3rem;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+}
+
+/* Final CTA */
+
+.multiverse-final-cta {
+  position: relative;
+  min-height: 260px;
+  background-image: url('assets/multiverse-final-banner.jpg');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--lego-white);
+}
+
+.multiverse-final-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(15, 23, 42, 0.1), rgba(15, 23, 42, 0.9));
+}
+
+.multiverse-final-content {
+  position: relative;
+  padding: 2.4rem 1.6rem 2.8rem;
+  max-width: 640px;
+}
+
+.multiverse-final-content h2 {
+  font-size: clamp(1.9rem, 3vw, 2.2rem);
+  margin-bottom: 0.6rem;
+}
+
+.multiverse-final-content p {
+  margin-bottom: 1.3rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 800px) {
+  .sync-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+
+/* FRIENDLY + READABLE SYNC SECTION OVERRIDE */
+.multiverse-sync-section {
+  background: #E8F4FF !important;
+  padding: 3rem 1.5rem;
+  color: #1A2B4C !important;
+}
+
+.sync-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+  gap: 2.5rem;
+}
+
+.sync-text h2 {
+  font-size: 1.9rem;
+  margin-bottom: 0.7rem;
+  color: #1A2B4C !important;
+}
+
+.sync-text p,
+.sync-list li {
+  color: #3A4A6A !important;
+}
+
+.sync-list li span {
+  font-size: 1.25rem;
+}
+
+.sync-card-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.sync-card {
+  background: linear-gradient(145deg, #FFFFFF, #F0F6FF) !important;
+  border-radius: 16px;
+  padding: 1.3rem 1.3rem 1.4rem;
+  border: 1px solid #DCEAFF !important;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.08) !important;
+  color: #1A2B4C !important;
+}
+
+.sync-card h3 {
+  margin-bottom: 0.45rem;
+  color: #1A2B4C !important;
+}
+
+.sync-card p {
+  font-size: 0.95rem;
+  color: #3A4A6A !important;
+}
+
+
+
+/* WORLD, INVENTORY, SAFETY MATCH SYNC STYLE */
+
+.world-card,
+.inventory-card,
+.safety-pill {
+  background: linear-gradient(145deg, #FFFFFF, #F0F6FF) !important;
+  border: 1px solid #DCEAFF !important;
+  color: #1A2B4C !important;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.08) !important;
+}
+
+.world-card h3,
+.inventory-card h3,
+.safety-pill h3 {
+  color:#1A2B4C !important;
+}
+
+.world-card p,
+.inventory-card p,
+.safety-pill p {
+  color:#3A4A6A !important;
+}
+
+/* Fill empty space: gentle LEGO dot pattern */
+.multiverse-sync-section {
+  background-image: radial-gradient(circle at 20px 20px, rgba(255,255,255,0.5) 2px, transparent 2px),
+                    linear-gradient(#E8F4FF,#E8F4FF);
+  background-size: 40px 40px, auto;
+}
+
+/* Final CTA new background */
+.multiverse-final-cta {
+  background-image: url('assets/multiverse-final-banner.jpg') !important;
+}
+
+
+/* STRONG VISIBILITY FIX */
+
+.inventory-card,
+.world-card,
+.safety-pill {
+  background: #ffffff !important;
+  border: 1px solid #c9d8ff !important;
+  color: #0f1c30 !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.09) !important;
+}
+
+.inventory-card h3,
+.world-card h3,
+.safety-pill h3 {
+  color: #0f1c30 !important;
+  font-weight: 700 !important;
+}
+
+.inventory-card p,
+.world-card p,
+.safety-pill p {
+  color: #2f4059 !important;
+  font-size: 1rem !important;
+}
+
+/* Tag buttons */
+.inventory-tag {
+  background: #fff9d6 !important;
+  border: 1px solid #ffd84d !important;
+  color: #8a6a00 !important;
+  font-weight: 600 !important;
+}
+
+/* Section background */
+.multiverse-inventory-section,
+.multiverse-worlds-section,
+.multiverse-safety-section {
+  background: #e6f2ff !important;
+}
+
+
+/* VISIBILITY + REMOVE PORTAL COMPLETE FIXES */
+.inventory-header h2,
+.multiverse-inventory-section h2 {
+  color: #0f1c30 !important;
+  font-weight: 800 !important;
+}
+
+.inventory-header p,
+.multiverse-inventory-section p {
+  color: #38527a !important;
+  font-size: 1.05rem !important;
+  opacity: 1 !important;
+}
+
+.multiverse-hero,
+.multiverse-final-cta {
+  background-image: url('assets/multiverse-final-banner.jpg') !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+
+/* Reduce empty gap between sections */
+.multiverse-sync-section {
+  padding-bottom: 1rem !important;
+}
+
+.multiverse-inventory-section {
+  margin-top: -1rem !important;
+}
+
+/* Slight brick pattern for filler */
+.multiverse-sync-section {
+  background-image: radial-gradient(circle at 20px 20px, rgba(255,255,255,0.35) 2px, transparent 2px), linear-gradient(#E8F4FF,#E8F4FF) !important;
+  background-size: 40px 40px, auto !important;
+}
+
+
+/* REMOVE EMPTY SPACE */
+.multiverse-worlds-section {
+  padding-bottom: 0.5rem !important;
+}
+
+.multiverse-sync-section {
+  margin-top: -1.5rem !important;
+}
+
+
+.multiverse-hero {
+  background-image: url('assets/multiverse-banner.jpg') !important;
+}
+.multiverse-final-cta {
+  background-image: url('assets/multiverse-final-banner.jpg') !important;
+}
+
+.multiverse-sync-section {
+  padding-bottom: 0.5rem !important;
+}
+.multiverse-inventory-section {
+  margin-top: -1rem !important;
+}
+
+
+/* Center-align left text with right sync boxes */
+.multiverse-sync-section .sync-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+}
+
+/* Ensure left text block doesn't float up */
+.multiverse-sync-section .sync-text {
+    margin-top: 0 !important;
+}
